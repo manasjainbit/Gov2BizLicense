@@ -1,0 +1,160 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong!Passw0rd
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - license-network
+    healthcheck:
+      test: /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P YourStrong!Passw0rd -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - license-network
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: src/ApiGateway/Dockerfile
+    container_name: api-gateway
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5000:80"
+    depends_on:
+      - license-service
+      - payment-service
+      - document-service
+    networks:
+      - license-network
+
+  license-service:
+    build:
+      context: ..
+      dockerfile: src/LicenseService/LicenseService.API/Dockerfile
+    container_name: license-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=LicenseManagementDB;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;
+      - RabbitMQ__HostName=rabbitmq
+      - JwtSettings__Secret=YourSuperSecretKeyThatIsAtLeast32CharactersLongForHS256
+      - JwtSettings__Issuer=LicenseManagementSystem
+      - JwtSettings__Audience=LicenseManagementUsers
+      - JwtSettings__ExpirationMinutes=60
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - license-network
+    restart: on-failure
+
+  payment-service:
+    build:
+      context: ..
+      dockerfile: src/PaymentService/PaymentService.API/Dockerfile
+    container_name: payment-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - RabbitMQ__HostName=rabbitmq
+      - JwtSettings__Secret=YourSuperSecretKeyThatIsAtLeast32CharactersLongForHS256
+      - JwtSettings__Issuer=LicenseManagementSystem
+      - JwtSettings__Audience=LicenseManagementUsers
+      - Stripe__PublishableKey=pk_test_your_key
+      - Stripe__SecretKey=sk_test_your_key
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - license-network
+    restart: on-failure
+
+  document-service:
+    build:
+      context: ..
+      dockerfile: src/DocumentService/DocumentService.API/Dockerfile
+    container_name: document-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - RabbitMQ__HostName=rabbitmq
+      - JwtSettings__Secret=YourSuperSecretKeyThatIsAtLeast32CharactersLongForHS256
+      - JwtSettings__Issuer=LicenseManagementSystem
+      - JwtSettings__Audience=LicenseManagementUsers
+      - AWS__S3BucketName=license-documents
+      - AWS__Region=us-east-1
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - license-network
+    restart: on-failure
+
+  notification-service:
+    build:
+      context: ..
+      dockerfile: src/NotificationService/NotificationService.API/Dockerfile
+    container_name: notification-service
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - RabbitMQ__HostName=rabbitmq
+      - AWS__SES__FromEmail=noreply@licensemanagement.gov
+      - Twilio__AccountSid=your_account_sid
+      - Twilio__AuthToken=your_auth_token
+      - Twilio__FromNumber=+1234567890
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - license-network
+    restart: on-failure
+
+  web:
+    build:
+      context: ..
+      dockerfile: src/Web/LicenseManagement.Web/Dockerfile
+    container_name: web
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ApiGateway__BaseUrl=http://api-gateway
+      - JwtSettings__Secret=YourSuperSecretKeyThatIsAtLeast32CharactersLongForHS256
+      - JwtSettings__Issuer=LicenseManagementSystem
+      - JwtSettings__Audience=LicenseManagementUsers
+    ports:
+      - "5001:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - license-network
+
+volumes:
+  sqlserver-data:
+
+networks:
+  license-network:
+    driver: bridge

@@ -1,0 +1,127 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{9A19103F-16F7-4668-BE54-9A1E7A4F7556}"
+EndProject
+
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{8E0B7A8A-5E5A-4F9F-9F5A-5A5A5A5A5A5A}"
+EndProject
+
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "LicenseService", "LicenseService", "{1A19103F-16F7-4668-BE54-9A1E7A4F7001}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LicenseService.API", "src\LicenseService\LicenseService.API\LicenseService.API.csproj", "{1B19103F-16F7-4668-BE54-9A1E7A4F7001}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LicenseService.Application", "src\LicenseService\LicenseService.Application\LicenseService.Application.csproj", "{1C19103F-16F7-4668-BE54-9A1E7A4F7001}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LicenseService.Domain", "src\LicenseService\LicenseService.Domain\LicenseService.Domain.csproj", "{1D19103F-16F7-4668-BE54-9A1E7A4F7001}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LicenseService.Infrastructure", "src\LicenseService\LicenseService.Infrastructure\LicenseService.Infrastructure.csproj", "{1E19103F-16F7-4668-BE54-9A1E7A4F7001}"
+EndProject
+
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PaymentService", "PaymentService", "{2A19103F-16F7-4668-BE54-9A1E7A4F7002}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PaymentService.API", "src\PaymentService\PaymentService.API\PaymentService.API.csproj", "{2B19103F-16F7-4668-BE54-9A1E7A4F7002}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PaymentService.Application", "src\PaymentService\PaymentService.Application\PaymentService.Application.csproj", "{2C19103F-16F7-4668-BE54-9A1E7A4F7002}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PaymentService.Domain", "src\PaymentService\PaymentService.Domain\PaymentService.Domain.csproj", "{2D19103F-16F7-4668-BE54-9A1E7A4F7002}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PaymentService.Infrastructure", "src\PaymentService\PaymentService.Infrastructure\PaymentService.Infrastructure.csproj", "{2E19103F-16F7-4668-BE54-9A1E7A4F7002}"
+EndProject
+
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DocumentService", "DocumentService", "{3A19103F-16F7-4668-BE54-9A1E7A4F7003}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DocumentService.API", "src\DocumentService\DocumentService.API\DocumentService.API.csproj", "{3B19103F-16F7-4668-BE54-9A1E7A4F7003}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DocumentService.Application", "src\DocumentService\DocumentService.Application\DocumentService.Application.csproj", "{3C19103F-16F7-4668-BE54-9A1E7A4F7003}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DocumentService.Domain", "src\DocumentService\DocumentService.Domain\DocumentService.Domain.csproj", "{3D19103F-16F7-4668-BE54-9A1E7A4F7003}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DocumentService.Infrastructure", "src\DocumentService\DocumentService.Infrastructure\DocumentService.Infrastructure.csproj", "{3E19103F-16F7-4668-BE54-9A1E7A4F7003}"
+EndProject
+
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "NotificationService", "NotificationService", "{4A19103F-16F7-4668-BE54-9A1E7A4F7004}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NotificationService.API", "src\NotificationService\NotificationService.API\NotificationService.API.csproj", "{4B19103F-16F7-4668-BE54-9A1E7A4F7004}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NotificationService.Application", "src\NotificationService\NotificationService.Application\NotificationService.Application.csproj", "{4C19103F-16F7-4668-BE54-9A1E7A4F7004}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NotificationService.Domain", "src\NotificationService\NotificationService.Domain\NotificationService.Domain.csproj", "{4D19103F-16F7-4668-BE54-9A1E7A4F7004}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NotificationService.Infrastructure", "src\NotificationService\NotificationService.Infrastructure\NotificationService.Infrastructure.csproj", "{4E19103F-16F7-4668-BE54-9A1E7A4F7004}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ApiGateway", "src\ApiGateway\ApiGateway.csproj", "{5A19103F-16F7-4668-BE54-9A1E7A4F7005}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LicenseManagement.Web", "src\Web\LicenseManagement.Web\LicenseManagement.Web.csproj", "{6A19103F-16F7-4668-BE54-9A1E7A4F7006}"
+EndProject
+
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{7A19103F-16F7-4668-BE54-9A1E7A4F7007}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Common", "src\Shared\Common\Common.csproj", "{7B19103F-16F7-4668-BE54-9A1E7A4F7007}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EventBus", "src\Shared\EventBus\EventBus.csproj", "{7C19103F-16F7-4668-BE54-9A1E7A4F7007}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LicenseService.Tests", "tests\LicenseService.Tests\LicenseService.Tests.csproj", "{8A19103F-16F7-4668-BE54-9A1E7A4F7008}"
+EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PaymentService.Tests", "tests\PaymentService.Tests\PaymentService.Tests.csproj", "{8B19103F-16F7-4668-BE54-9A1E7A4F7008}"
+EndProject
+
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{1A19103F-16F7-4668-BE54-9A1E7A4F7001} = {9A19103F-16F7-4668-BE54-9A1E7A4F7556}
+		{1B19103F-16F7-4668-BE54-9A1E7A4F7001} = {1A19103F-16F7-4668-BE54-9A1E7A4F7001}
+		{1C19103F-16F7-4668-BE54-9A1E7A4F7001} = {1A19103F-16F7-4668-BE54-9A1E7A4F7001}
+		{1D19103F-16F7-4668-BE54-9A1E7A4F7001} = {1A19103F-16F7-4668-BE54-9A1E7A4F7001}
+		{1E19103F-16F7-4668-BE54-9A1E7A4F7001} = {1A19103F-16F7-4668-BE54-9A1E7A4F7001}
+		{2A19103F-16F7-4668-BE54-9A1E7A4F7002} = {9A19103F-16F7-4668-BE54-9A1E7A4F7556}
+		{2B19103F-16F7-4668-BE54-9A1E7A4F7002} = {2A19103F-16F7-4668-BE54-9A1E7A4F7002}
+		{2C19103F-16F7-4668-BE54-9A1E7A4F7002} = {2A19103F-16F7-4668-BE54-9A1E7A4F7002}
+		{2D19103F-16F7-4668-BE54-9A1E7A4F7002} = {2A19103F-16F7-4668-BE54-9A1E7A4F7002}
+		{2E19103F-16F7-4668-BE54-9A1E7A4F7002} = {2A19103F-16F7-4668-BE54-9A1E7A4F7002}
+		{3A19103F-16F7-4668-BE54-9A1E7A4F7003} = {9A19103F-16F7-4668-BE54-9A1E7A4F7556}
+		{3B19103F-16F7-4668-BE54-9A1E7A4F7003} = {3A19103F-16F7-4668-BE54-9A1E7A4F7003}
+		{3C19103F-16F7-4668-BE54-9A1E7A4F7003} = {3A19103F-16F7-4668-BE54-9A1E7A4F7003}
+		{3D19103F-16F7-4668-BE54-9A1E7A4F7003} = {3A19103F-16F7-4668-BE54-9A1E7A4F7003}
+		{3E19103F-16F7-4668-BE54-9A1E7A4F7003} = {3A19103F-16F7-4668-BE54-9A1E7A4F7003}
+		{4A19103F-16F7-4668-BE54-9A1E7A4F7004} = {9A19103F-16F7-4668-BE54-9A1E7A4F7556}
+		{4B19103F-16F7-4668-BE54-9A1E7A4F7004} = {4A19103F-16F7-4668-BE54-9A1E7A4F7004}
+		{4C19103F-16F7-4668-BE54-9A1E7A4F7004} = {4A19103F-16F7-4668-BE54-9A1E7A4F7004}
+		{4D19103F-16F7-4668-BE54-9A1E7A4F7004} = {4A19103F-16F7-4668-BE54-9A1E7A4F7004}
+		{4E19103F-16F7-4668-BE54-9A1E7A4F7004} = {4A19103F-16F7-4668-BE54-9A1E7A4F7004}
+		{5A19103F-16F7-4668-BE54-9A1E7A4F7005} = {9A19103F-16F7-4668-BE54-9A1E7A4F7556}
+		{6A19103F-16F7-4668-BE54-9A1E7A4F7006} = {9A19103F-16F7-4668-BE54-9A1E7A4F7556}
+		{7A19103F-16F7-4668-BE54-9A1E7A4F7007} = {9A19103F-16F7-4668-BE54-9A1E7A4F7556}
+		{7B19103F-16F7-4668-BE54-9A1E7A4F7007} = {7A19103F-16F7-4668-BE54-9A1E7A4F7007}
+		{7C19103F-16F7-4668-BE54-9A1E7A4F7007} = {7A19103F-16F7-4668-BE54-9A1E7A4F7007}
+		{8A19103F-16F7-4668-BE54-9A1E7A4F7008} = {8E0B7A8A-5E5A-4F9F-9F5A-5A5A5A5A5A5A}
+		{8B19103F-16F7-4668-BE54-9A1E7A4F7008} = {8E0B7A8A-5E5A-4F9F-9F5A-5A5A5A5A5A5A}
+	EndGlobalSection
+EndGlobal
